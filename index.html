@@ -2,179 +2,444 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jiraporn Laemee | Portfolio</title>
+  <!-- นำเข้าฟอนต์ Prompt และไอคอนจาก Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap');
+    :root {
+      --primary: #ff6b9d;
+      --secondary: #ff8e72;
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #fff8f0 50%, #f0f9ff 100%);
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: "Prompt", sans-serif;
-      background-color: #fff5f7; /* พาสเทลชมพูอ่อน */
+      background: var(--bg-gradient);
+      background-attachment: fixed;
       margin: 0;
       padding: 0;
-      color: #4b4b4b;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* แถบเมนูด้านบน */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 15px rgba(255, 107, 157, 0.1);
+      padding: 12px 20px;
+      text-align: center;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
     }
 
     .container {
-      max-width: 900px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 50px 20px;
+      padding: 40px 20px 60px;
     }
 
-    h1 {
+    /* ส่วนหัวโปรไฟล์ (Hero Section) */
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 40px 30px;
       text-align: center;
-      font-size: 36px;
-      color: #ff7f50;
-      margin-bottom: 50px;
-    }
-
-    .card {
-      background-color: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-      padding: 30px;
-      margin-bottom: 30px;
-      transition: transform 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .card h2 {
-      color: #ff69b4;
-      margin-top: 0;
-      font-size: 24px;
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.12);
+      margin-bottom: 35px;
+      border: 1px solid rgba(255, 182, 193, 0.4);
     }
 
     .profile-img {
-      display: block;
-      margin: 0 auto 20px auto;
+      width: 170px;
+      height: 170px;
       border-radius: 50%;
-      width: 180px;
-      height: 180px;
       object-fit: cover;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-      border: 4px solid #ffb6c1;
+      border: 5px solid #fff;
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
     }
 
-    ul {
-      list-style-type: "💡 ";
+    .profile-img:hover {
+      transform: scale(1.05);
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin: 8px 0 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      text-align: left;
+      background: #fff5f8;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+
+    .info-item {
+      font-size: 14.5px;
+    }
+
+    .info-item strong {
+      color: var(--primary);
+    }
+
+    /* การ์ดเนื้อหาแต่ละส่วน */
+    .card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+      padding: 30px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(255, 107, 157, 0.12);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-top: 0;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px dashed #ffd1dc;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* แท็กทักษะ (Skill Badges) */
+    .skill-group {
+      margin-bottom: 16px;
+    }
+
+    .skill-group-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: #fff0f5;
+      color: #d6336c;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid #ffccd5;
+    }
+
+    .badge.code {
+      background: #f0f9ff;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .badge.soft {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #bbf7d0;
+    }
+
+    /* รายการประวัติการศึกษา */
+    .timeline {
+      list-style: none;
+      padding-left: 15px;
+      border-left: 3px solid #ffb6c1;
+      margin: 0;
+    }
+
+    .timeline li {
+      position: relative;
       padding-left: 20px;
+      margin-bottom: 14px;
+      font-size: 15.5px;
     }
 
-    a {
-      color: #ff7f50;
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      background: var(--primary);
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    /* ปุ่มลิงก์ผลงาน */
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+      transition: opacity 0.3s, transform 0.2s;
+    }
+
+    .btn-link:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    /* แกลเลอรีรูปกิจกรรม */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 15px;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border: 3px solid #fff;
+      transition: transform 0.3s;
+    }
+
+    .gallery-img:hover {
+      transform: scale(1.02);
+    }
+
+    /* ส่วนติดต่อ (Contact) */
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-list p {
+      margin: 10px 0;
+      font-size: 15.5px;
+    }
+
+    .contact-list a {
+      color: var(--primary);
       text-decoration: none;
       font-weight: 500;
     }
 
-    a:hover {
+    .contact-list a:hover {
       text-decoration: underline;
     }
 
-    .section-content p, .section-content li {
-      font-size: 16px;
-      line-height: 1.7;
+    .qr-box {
+      text-align: center;
+      background: #fff;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border: 1px solid #ffe4e6;
     }
 
-    .section-content strong {
-      color: #ff69b4;
+    .qr-box img {
+      width: 130px;
+      height: 130px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
     }
 
-    /* สีพาสเทลสลับสำหรับการ์ด */
-    .card:nth-child(even) {
-      background-color: #fff0f5; /* พาสเทลม่วงอ่อน */
+    .qr-box span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
     }
 
-    .card:nth-child(odd) {
-      background-color: #f0fff0; /* พาสเทลเขียวอ่อน */
+    footer {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 40px;
     }
-
-
   </style>
 </head>
 <body>
+
+  <!-- แถบเมนูนำทาง -->
+  <nav>
+    <a href="#about">แนะนำตัว</a>
+    <a href="#skills">ทักษะ</a>
+    <a href="#projects">ผลงาน</a>
+    <a href="#education">การศึกษา</a>
+    <a href="#activities">กิจกรรม</a>
+    <a href="#contact">ติดต่อ</a>
+  </nav>
+
   <div class="container">
-    <h1>หน้าแรก GitHub.io ของนักศึกษา</h1>
-
-    <div class="card">
-      <h2>1. แนะนำตัว (Introduction / Profile)</h2>
-      <img src="Jira.jpg" alt="My Picture" class="profile-img">
-      <div class="section-content">
-        <p><strong>ชื่อ:</strong> จิราพร แหล้มี (Jiraporn Laemee)</p>
-        <p><strong>คณะ:</strong> วิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี</p>
-         <p><strong>สาขา:</strong> สาขาเทคโนโลยีสารสนเทศ </p>
-        <p><strong>มหาวิทยาลัย:</strong> มหาวิทยาลัยราชภัฏอุดรธานี</p>
-        <p><strong>ชั้นปี:</strong> นักศึกษาปี 2</p>
-        <p><strong>ความสนใจ:</strong> AI, Web Development , Cybersecurity , Mobile App Development</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>2. ทักษะ (Skills)</h2>
-      <div class="section-content">
-        <ul>
-          <li><strong>Tools:</strong> Git, VS Code, Figma, Google Colab</li>
-          <li><strong>Tools:</strong>Programming : Python , java , HTML/CSS , JavaScipt   </li>
-          <li><strong>Tools:</strong> Soft skills : การสื่อสาร, การทำงานเป็นทีม</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>3. ผลงานที่ผ่านมา (Projects / Portfolio)</h2>
-      <div class="section-content">
-        <ul>
-          <li>สร้างเว็บไซต์ดนตรีพื้นเมืองภาคใต้</li>
-          <li><a href="file:///D:/mywebspace/hompage.html" target="_blank">🔗 ลิงก์เว็บไซต์</a></li>
-        </ul>
-    </div>
-
-    <div class="card">
-      <h2>4. การศึกษา (Education)</h2>
-      <div class="section-content">
-        <ul>
-          <li>มัธยมศึกษาอนุบาล-ประถมศึกษา: โรงเรียนอนุบาลกู่แก้ว</li>
-          <li>มัธยมศึกษาตอนต้น: โรงเรียนกู่แก้ววิทยา</li>
-          <li>มัธยมศึกษาตอนปลาย: โรงเรียนหนองหานวิทยา</li>
-          <li>ระดับปริญญาตรี: คณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี</li>
-        </ul>
-      </div>
-    </div>
-
-<div class="card">
-  <h2>5. กิจกรรมและผลงานอื่นๆ (Activities / Achievements)</h2>
-  <div class="section-content">
-    <ul>
-      <li>อบรม “การประยุกต์ใช้งาน Dashboard เพื่อความปลอดภัยไซเบอร์”</li>
-    </ul>
-    <div class="images-row">
-    <img src="yo.jpg" alt="My Picture" class="profile-img">
-      <img src="pp.jpg" alt="My Picture" class="profile-img">
-    </div>
-  </div>
-</div>
-
-
-    <div class="card">
-      <h2>6. ติดต่อ (Contact)</h2>
-      <div class="section-content">
-        <p>Email: <a href="mailto:67040233101@udru.ac.th">67040233101@udru.ac.th</a></p>
-        <p>GitHub: <a href="https://github.com/jiraporn101" target="_blank">github.com/jiraporn101</a></p>
-        <p>Facebook: จิราพร แหล้มี</p>
-        <p>Line : </p>
-        <img src="Line.jpg" alt="My Picture" style="width:150px; height:150px; border-radius:0; object-fit:cover;">
-        <p>จังหวัดอุดรธานี</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>7. องค์ประกอบเสริม</h2>
-      <div class="section-content">
-        <p><strong>เป้าหมายในอนาคต:</strong> การพัฒนาเว็บไซต์ (Web Development)</p>
-      </div>
-    </div>
     
+    <!-- 1. แนะนำตัว (Hero Section) -->
+    <div id="about" class="hero-card">
+      <img src="Jira.jpg" alt="Jiraporn Laemee" class="profile-img">
+      <h1 class="hero-title">จิราพร แหล้มี (Jiraporn Laemee)</h1>
+      <p class="hero-subtitle">นักศึกษาชั้นปีที่ 2 สาขาเทคโนโลยีสารสนเทศ | มหาวิทยาลัยราชภัฏอุดรธานี</p>
+      
+      <div class="info-grid">
+        <div class="info-item"><strong><i class="fa-solid fa-graduation-cap"></i> คณะ:</strong> วิทยาศาสตร์</div>
+        <div class="info-item"><strong><i class="fa-solid fa-laptop-code"></i> สาขา:</strong> เทคโนโลยีสารสนเทศ</div>
+        <div class="info-item"><strong><i class="fa-solid fa-building-columns"></i> มหาวิทยาลัย:</strong> ราชภัฏอุดรธานี</div>
+        <div class="info-item"><strong><i class="fa-solid fa-heart"></i> ความสนใจ:</strong> AI, Web Dev, Cybersecurity, Mobile App</div>
+      </div>
+    </div>
+
+    <!-- 2. ทักษะ (Skills) -->
+    <div id="skills" class="card">
+      <h2><i class="fa-solid fa-wand-magic-sparkles"></i> ทักษะ (Skills)</h2>
+      
+      <div class="skill-group">
+        <div class="skill-group-title">Programming Languages</div>
+        <div class="badges">
+          <span class="badge code">Python</span>
+          <span class="badge code">Java</span>
+          <span class="badge code">HTML / CSS</span>
+          <span class="badge code">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Platforms</div>
+        <div class="badges">
+          <span class="badge">Git & GitHub</span>
+          <span class="badge">VS Code</span>
+          <span class="badge">Figma</span>
+          <span class="badge">Google Colab</span>
+        </div>
+      </div>
+
+      <div class="skill-group" style="margin-bottom: 0;">
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="badges">
+          <span class="badge soft">การสื่อสาร (Communication)</span>
+          <span class="badge soft">การทำงานเป็นทีม (Teamwork)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ผลงานที่ผ่านมา (Projects) -->
+    <div id="projects" class="card">
+      <h2><i class="fa-solid fa-folder-open"></i> ผลงานที่ผ่านมา (Projects)</h2>
+      <p><strong>เว็บไซต์ดนตรีพื้นเมืองภาคใต้</strong> — พัฒนาเว็บไซต์เพื่อเผยแพร่ความรู้เกี่ยวกับเครื่องดนตรีและวัฒนธรรมพื้นเมืองภาคใต้</p>
+      <!-- หมายเหตุ: หากนำขึ้น GitHub ควรเปลี่ยน href เป็นชื่อไฟล์ในโฟลเดอร์เดียวกัน เช่น href="hompage.html" -->
+      <a href="hompage.html" target="_blank" class="btn-link">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i> เยี่ยมชมเว็บไซต์ผลงาน
+      </a>
+    </div>
+
+    <!-- 4. การศึกษา (Education) -->
+    <div id="education" class="card">
+      <h2><i class="fa-solid fa-book-open"></i> ประวัติการศึกษา (Education)</h2>
+      <ul class="timeline">
+        <li><strong>ระดับปริญญาตรี (ปัจจุบัน):</strong> คณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี</li>
+        <li><strong>ระดับมัธยมศึกษาตอนปลาย:</strong> โรงเรียนหนองหานวิทยา</li>
+        <li><strong>ระดับมัธยมศึกษาตอนต้น:</strong> โรงเรียนกู่แก้ววิทยา</li>
+        <li><strong>ระดับอนุบาล - ประถมศึกษา:</strong> โรงเรียนอนุบาลกู่แก้ว</li>
+      </ul>
+    </div>
+
+    <!-- 5. กิจกรรมและผลงานอื่นๆ (Activities) -->
+    <div id="activities" class="card">
+      <h2><i class="fa-solid fa-award"></i> กิจกรรมและการอบรม (Activities)</h2>
+      <p><i class="fa-solid fa-certificate" style="color: var(--primary);"></i> เข้าร่วมอบรมเชิงปฏิบัติการหัวข้อ <strong>“การประยุกต์ใช้งาน Dashboard เพื่อความปลอดภัยไซเบอร์”</strong></p>
+      
+      <div class="gallery-grid">
+        <img src="yo.jpg" alt="ภาพกิจกรรมอบรม 1" class="gallery-img">
+        <img src="pp.jpg" alt="ภาพกิจกรรมอบรม 2" class="gallery-img">
+      </div>
+    </div>
+
+    <!-- 6. เป้าหมายในอนาคต -->
+    <div class="card">
+      <h2><i class="fa-solid fa-rocket"></i> เป้าหมายในอนาคต (Future Goal)</h2>
+      <p style="margin: 0;">มุ่งมั่นพัฒนาทักษะด้าน <strong>การพัฒนาเว็บไซต์ (Web Development)</strong> ทั้งส่วนหน้าบ้าน (Frontend) และหลังบ้าน (Backend) เพื่อสร้างสรรค์เว็บแอปพลิเคชันที่ใช้งานง่ายและตอบโจทย์ผู้ใช้จริง</p>
+    </div>
+
+    <!-- 7. ติดต่อ (Contact) -->
+    <div id="contact" class="card">
+      <h2><i class="fa-solid fa-address-card"></i> ช่องทางการติดต่อ (Contact)</h2>
+      <div class="contact-wrapper">
+        <div class="contact-list">
+          <p><i class="fa-solid fa-envelope" style="color: var(--primary); width: 22px;"></i> <strong>Email:</strong> <a href="mailto:67040233101@udru.ac.th">67040233101@udru.ac.th</a></p>
+          <p><i class="fa-brands fa-github" style="color: var(--primary); width: 22px;"></i> <strong>GitHub:</strong> <a href="https://github.com/jiraporn101" target="_blank">github.com/jiraporn101</a></p>
+          <p><i class="fa-brands fa-facebook" style="color: var(--primary); width: 22px;"></i> <strong>Facebook:</strong> จิราพร แหล้มี</p>
+          <p><i class="fa-solid fa-location-dot" style="color: var(--primary); width: 22px;"></i> <strong>ที่อยู่:</strong> จังหวัดอุดรธานี</p>
+        </div>
+        
+        <div class="qr-box">
+          <img src="Line.jpg" alt="Line QR Code">
+          <span>สแกน QR Code เพื่อแอด Line</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Jiraporn Laemee | Udon Thani Rajabhat University
+    </footer>
+
   </div>
 </body>
 </html>
